@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古今瓷器 - AI瓷器款识识别专家</title>
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/fontawesome-free-7.1.0-web/js/all.min.js"></script>
+    <script src="https://image.uc.cn/s/uae/g/3n/mos-production/0915/3.4.17.js"></script>
+    <style>
+        /* 自定义BEM风格样式，防止与Tailwind冲突 */
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .feature-icon-wrapper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+        }
+        .contact-form-input {
+            @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition;
+        }
+        .contact-form-textarea {
+            @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition min-h-[120px];
+        }
+        .screenshot-image-container {
+            aspect-ratio: 9 / 19.5; /* 近似手机屏幕比例 */
+            background-color: #f8fafc;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 8px solid #1e293b;
+        }
+        .screenshot-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        /* 确保所有卡片高度统一 */
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .feature-card-content {
+            flex-grow: 1;
+        }
+    </style>
+<script>
+!(function(j,a,g){j.__itrace_conf = {bid: 'kt40h0wl-koyh4af8',rel: '', uid: 'f5d155d8-954e-474d-9042-46997511c01c' ,  spa: true, plugins:['jserror','interface','perf','resource','flow','blank']};var b = a.createElement("script");var d = a.getElementsByTagName("script")[0];b.type = "text/javascript";b.crossorigin = true;b.async = true;b.onload = function(){j.__itrace && j.__itrace.setReady()};d.parentNode.insertBefore(b,d);b.src = g})(window, document, "https://g.alicdn.com/woodpeckerx/itrace-next/itrace.iife.js")
+</script>
+</head>
+<body class="text-gray-800 bg-gray-50">
+
+    <!-- Hero 区域 -->
+    <header class="hero-gradient text-white">
+        <div class="container mx-auto px-6 py-16 md:py-24">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+                        古今瓷器
+                    </h1>
+                    <p class="text-xl md:text-2xl text-blue-200 mb-8">
+                        AI 驱动的瓷器款识识别专家
+                    </p>
+                    <p class="text-lg text-gray-300 mb-10 max-w-2xl">
+                        一款专注于中国古代陶瓷款识识别与历史背景分析的移动应用程序。通过先进的图像识别技术，为您揭开瓷器底款的神秘面纱，领略千年陶瓷文化。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="scrollToSection('features')" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-8 rounded-lg transition duration-300">
+                            <i class="fas fa-star mr-2"></i>探索功能
+                        </button>
+                        <button onclick="scrollToSection('screenshots')" class="bg-transparent hover:bg-white/10 text-white border border-white font-semibold py-3 px-8 rounded-lg transition duration-300">
+                            <i class="fas fa-mobile-alt mr-2"></i>查看界面
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-2/5 flex justify-center">
+                    <div class="relative">
+                        <div class="screenshot-image-container shadow-2xl">
+                            <!-- 使用用户提供的第一个附件图片 -->
+                            <img src="https://agent.qianwen.com/mos/c50fce071d344b8b940748a7c3ec3200/ba259bb420be082a51c1162c44e308e0" alt="古今瓷器App主识别界面：屏幕顶部显示时间09:54和电量89%，中央蓝色背景框内为红色篆书'大清乾隆年制'六字三行款识，下方有红色'开始分析'按钮，底部显示识别结果和背景介绍文字">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 功能亮点区域 -->
+    <section id="features" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">核心功能</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    融合人工智能与文物知识，为您提供专业、便捷的瓷器鉴赏体验。
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 功能卡片 1 -->
+                <div class="bg-gray-50 rounded-2xl p-6 card-hover feature-card border border-gray-200">
+                    <div class="feature-icon-wrapper bg-blue-100 text-blue-600">
+                        <i class="fas fa-camera-retro text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 feature-card-content">智能款识识别</h3>
+                    <p class="text-gray-600">
+                        上传瓷器底部照片，AI自动识别款识文字，精准支持篆书、楷书、仿古款等多种字体与复杂布局。
+                    </p>
+                </div>
+                <!-- 功能卡片 2 -->
+                <div class="bg-gray-50 rounded-2xl p-6 card-hover feature-card border border-gray-200">
+                    <div class="feature-icon-wrapper bg-amber-100 text-amber-600">
+                        <i class="fas fa-history text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 feature-card-content">历史背景解析</h3>
+                    <p class="text-gray-600">
+                        每项识别结果均附带详细历史介绍，涵盖朝代、窑口、工艺特征与艺术价值，深度解读文物背后的故事。
+                    </p>
+                </div>
+                <!-- 功能卡片 3 -->
+                <div class="bg-gray-50 rounded-2xl p-6 card-hover feature-card border border-gray-200">
+                    <div class="feature-icon-wrapper bg-emerald-100 text-emerald-600">
+                        <i class="fas fa-exchange-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 feature-card-content">多案例对比学习</h3>
+                    <p class="text-gray-600">
+                        内置历代典型款识图库（如康熙、雍正、乾隆），支持横向对比学习，帮助用户快速掌握款识演变规律。
+                    </p>
+                </div>
+                <!-- 功能卡片 4 -->
+                <div class="bg-gray-50 rounded-2xl p-6 card-hover feature-card border border-gray-200">
+                    <div class="feature-icon-wrapper bg-purple-100 text-purple-600">
+                        <i class="fas fa-bookmark text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 feature-card-content">收藏与笔记</h3>
+                    <p class="text-gray-600">
+                        用户可保存识别记录，添加个人备注与标签，构建专属的瓷器知识库，随时回顾与研究。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App截图展示区域 -->
+    <section id="screenshots" class="py-16 bg-slate-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">应用界面</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    简洁直观的设计，让复杂的文物鉴定变得简单易懂。
+                </p>
+            </div>
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+                <!-- 截图1 -->
+                <div class="w-full lg:w-1/2 max-w-md">
+                    <div class="screenshot-image-container shadow-2xl">
+                        <!-- 使用用户提供的第一个附件图片 -->
+                        <img src="https://agent.qianwen.com/mos/c50fce071d344b8b940748a7c3ec3200/ba259bb420be082a51c1162c44e308e0" alt="古今瓷器App主识别界面：屏幕顶部显示时间09:54和电量89%，应用名称为'古今瓷器'，中央蓝色背景框内清晰展示红色篆书'大清乾隆年制'六字三行款识，下方有醒目的红色'开始分析'按钮，界面底部显示识别结果'大清乾隆年制'及关于该款识为清代乾隆年间景德镇御窑厂所产官窑瓷器标准款识的背景介绍">
+                    </div>
+                    <div class="mt-6 text-center">
+                        <h4 class="text-lg font-semibold text-gray-900">主识别界面</h4>
+                        <p class="text-gray-600 mt-2">核心识别流程界面，用户可在此上传款识照片并启动AI分析。</p>
+                    </div>
+                </div>
+                <!-- 截图2 -->
+                <div class="w-full lg:w-1/2 max-w-md">
+                    <div class="screenshot-image-container shadow-2xl">
+                        <!-- 使用用户提供的第二个附件图片 -->
+                        <img src="https://agent.qianwen.com/mos/c50fce071d344b8b940748a7c3ec3200/b06d75ff50894efd30503ed88d5442cc" alt="古今瓷器App款识分析主页：页面标题为'款识年代分析'，顶部展示三种不同风格的款识示例（左侧红色篆书'大清乾隆年制'印章款，中间蓝色楷书'大清雍正年制'双圈款，右侧蓝色篆书局部款），中部有'上传瓷器款识照片'按钮和浅蓝色预览区（内含'大清乾隆年制'篆书图像）及'开始分析'按钮，下方黄色框内输出识别结果'大清乾隆年制'及其历史背景介绍片段">
+                    </div>
+                    <div class="mt-6 text-center">
+                        <h4 class="text-lg font-semibold text-gray-900">款识分析主页</h4>
+                        <p class="text-gray-600 mt-2">功能集成页面，展示多款识示例、上传引导及完整的分析结果输出区域。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术支持与联系方式区域 -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">技术支持与联系</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    我们致力于提供专业的文物鉴赏支持。如有任何疑问、建议或合作意向，欢迎与我们取得联系。
+                </p>
+            </div>
+            <div class="flex justify-center">
+                <div class="grid grid-cols-1 gap-12 w-full max-w-4xl">
+                    <!-- 联系信息卡片 -->
+                    <div class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-8 shadow-lg mx-auto w-full max-w-2xl">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">联系渠道</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-blue-100 p-3 rounded-lg">
+                                    <i class="fas fa-envelope text-blue-600 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold text-gray-900">电子邮件</h4>
+                                    <p class="text-gray-600 mt-1">对于一般咨询、功能建议或合作邀约，请发送邮件至我们的支持邮箱。</p>
+                                    <a href="mailto:huaiyugm@gmail.com" class="text-blue-600 hover:text-blue-800 font-medium inline-block mt-2">huaiyugm@gmail.com</a>
+                                </div>
+                            </div>
+                            <!-- <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-gray-100 p-3 rounded-lg">
+                                    <i class="fab fa-github text-gray-800 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold text-gray-900">GitHub Issues</h4>
+                                    <p class="text-gray-600 mt-1">如果您在使用中遇到问题或希望提出技术性反馈，请通过GitHub Issues提交，便于我们跟踪与管理。</p>
+                                    <a href="http://tgideas.github.io/mocha/" class="text-blue-600 hover:text-blue-800 font-medium inline-block mt-2" target="_blank">前往反馈页面</a>
+                                </div>
+                            </div> -->
+                            <!-- <div class="flex items-start">
+                                <div class="flex-shrink-0 bg-green-100 p-3 rounded-lg">
+                                    <i class="fas fa-code-branch text-green-600 text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold text-gray-900">项目仓库</h4>
+                                    <p class="text-gray-600 mt-1">关注我们的GitHub项目主页，获取最新的开发动态、版本更新信息。</p>
+                                    <a href="https://cloud.tencent.com/developer/article/1099231" class="text-blue-600 hover:text-blue-800 font-medium inline-block mt-2" target="_blank">访问项目主页</a>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold">古今瓷器</h3>
+                    <p class="text-gray-400 mt-2">AI瓷器款识识别专家</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="http://tgideas.github.io/mocha/" aria-label="GitHub Issues 反馈" target="_blank" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-github text-2xl"></i>
+                    </a>
+                    <a href="mailto:support@gujinceramics.app" aria-label="发送电子邮件" class="text-gray-400 hover:text-white transition">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2026 古今瓷器项目组。保留所有权利。</p>
+                <p class="mt-2">专业瓷器鉴定工具，助力传统文化传承与发展。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动到指定区域
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 处理联系表单提交（模拟提交，实际部署应替换为Formspree等服务的真实action URL）
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止默认提交
+
+            // 简单验证
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !message) {
+                alert('请填写所有必填字段。');
+                return;
+            }
+
+            // 模拟成功提交
+            alert(`感谢您的留言，${name}！我们已收到您的消息，将尽快通过 ${email} 与您联系。`);
+            // 实际部署时，应取消注释下面一行，并替换为真实的Formspree表单action
+            // this.action = `https://formspree.io/f/your-form-id`;
+            // this.submit();
+
+            // 重置表单
+            this.reset();
+        });
+
+        // 初始化Tailwind配置（可选，用于扩展）
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1e40af',
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
